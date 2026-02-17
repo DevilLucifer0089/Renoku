@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Student Login Section -->
+        <div class="login-section">
+            <form action="#" method="post">
+                <h2>Student Login</h2>
+                <label for="student-username">Username:</label><br>
+                <input type="text" id="student-username" name="student-username" placeholder="Enter your Username" required><br><br>
+
+                <label for="student-password">Password:</label><br>
+                <input type="password" id="student-password" name="student-password" placeholder="Enter your Password" required><br><br>
+
+                <label>Gender:</label><br>
+                <!-- <small>Please select your gender</small><br> -->
+                <div class="gender-group">
+                    <input type="radio" id="student-male" name="student-gender" value="male" required>
+                    <label for="student-male">Male</label>
+                    <input type="radio" id="student-female" name="student-gender" value="female">
+                    <label for="student-female">Female</label>
+                </div>
+
+                <button type="button" onclick="login()">Student Login</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Simple in-memory users list
+        const users = {
+            "Krish": "2301220100125",
+            "Mahima": "2301220100100",
+            "Priyam": "2301220100123",
+            "Kirti": "2301220100094",
+        };
+
+        function login() {
+            const usernameInput = document.getElementById('student-username');
+            const passwordInput = document.getElementById('student-password');
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!username || !password) {
+                alert('Please enter both username and password.');
+                return;
+            }
+
+            if (users.hasOwnProperty(username)) {
+                if (users[username] === password) {
+                    // Persist the username for use in the app header
+                    try { localStorage.setItem('username', username); } catch (e) {}
+                    window.location.href = '1.html';
+                } else {
+                    alert('Incorrect password!');
+                }
+            } else {
+                alert('Wrong input!');
+            }
+        }
+    </script>
+</body>
+</html>
